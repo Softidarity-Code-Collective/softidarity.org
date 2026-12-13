@@ -97,8 +97,40 @@ header{padding:78px 0 84px}
   70%{transform:rotate(-.85deg) scale(.996)}
 }
 
+/* dew and blossom: drawn over the mark, on one slow 12s cycle */
+.mark-extra{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mark-sway{transform-box:view-box;transform-origin:303px 349px;
+  animation:sway 7s ease-in-out 1.8s infinite}
+
+/* the drop gathers at the leaf tip, hangs, then falls away */
+.drop{transform-box:fill-box;transform-origin:50% 0;opacity:0;
+  animation:drip 12s ease-in-out 1.4s infinite}
+.drop path{fill:#E8F1F2}
+.drop-gleam{fill:#fff;opacity:.55}
+@keyframes drip{
+  0%,15%{opacity:0;transform:translateY(0) scale(.15)}
+  24%{opacity:.9;transform:translateY(0) scale(.7)}
+  32%{opacity:.95;transform:translateY(0) scale(1)}
+  36%{opacity:.95;transform:translateY(2px) scale(.94,1.16);animation-timing-function:ease-in}
+  40%{opacity:.95;transform:translateY(11px) scale(.88,1.3);animation-timing-function:ease-in}
+  47%{opacity:.5;transform:translateY(34px) scale(.84,1.24)}
+  51%,100%{opacity:0;transform:translateY(52px) scale(.8,1.12)}
+}
+
+/* the blossom opens on the leaf once the drop has gone */
+.blossom{transform-box:fill-box;transform-origin:center;opacity:0;
+  animation:bloom 12s ease-in-out 1.4s infinite}
+.pollen{fill:#F0C06A}
+@keyframes bloom{
+  0%,56%{opacity:0;transform:scale(.05) rotate(-45deg)}
+  64%{opacity:1;transform:scale(1.14) rotate(8deg)}
+  69%,84%{opacity:1;transform:scale(1) rotate(0deg)}
+  94%,100%{opacity:0;transform:scale(.8) rotate(-8deg)}
+}
+
 @media(prefers-reduced-motion:reduce){
-  .mark-fire,.mark-fire img,.mark-leaf,.mark-leaf img{animation:none}
+  .mark-fire,.mark-fire img,.mark-leaf,.mark-leaf img,.mark-sway{animation:none}
+  .mark-extra{display:none}
 }
 @media(max-width:900px){.hero-mark{width:180px;margin-bottom:28px}}
 .btn{display:inline-block;font-family:var(--sans);font-weight:700;font-size:14px;letter-spacing:.06em;
