@@ -52,7 +52,54 @@ header{padding:78px 0 84px}
 .hero h1 em{font-style:normal;color:#FFD9C9}
 .hero p{font-size:clamp(19px,2vw,23px);color:rgba(255,255,255,.9);max-width:40ch;margin:0 0 36px}
 .hero-mark{order:-1;width:228px;margin-bottom:32px}
-.hero-mark img{width:100%;filter:drop-shadow(0 20px 44px rgba(0,0,0,.4))}
+.hero-mark img{width:100%}
+
+/* animated mark: the fire burns, the leaf grows */
+.mark{position:relative;width:100%;aspect-ratio:583/554;
+  filter:drop-shadow(0 20px 44px rgba(0,0,0,.4))}
+.mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.mark-fire,.mark-leaf{position:absolute;inset:0;display:block;will-change:transform}
+
+/* fire: leaps up once, then burns on two offset beats */
+.mark-fire{transform-origin:36% 62%;
+  animation:kindle .95s ease-out both, burn 2.9s ease-in-out .95s infinite}
+.mark-fire img{animation:ember 3.7s ease-in-out .95s infinite}
+@keyframes kindle{
+  0%{transform:scale(.42,.2) rotate(5deg);opacity:0}
+  45%{opacity:1}
+  100%{transform:scale(1,1) rotate(0deg);opacity:1}
+}
+@keyframes burn{
+  0%,100%{transform:scale(1,1) rotate(0deg)}
+  22%{transform:scale(.985,1.04) rotate(-.7deg)}
+  47%{transform:scale(1.016,.982) rotate(.55deg)}
+  71%{transform:scale(.992,1.022) rotate(-.3deg)}
+}
+@keyframes ember{
+  0%,100%{filter:brightness(1) saturate(1)}
+  30%{filter:brightness(1.13) saturate(1.1)}
+  55%{filter:brightness(.95) saturate(.96)}
+  80%{filter:brightness(1.07) saturate(1.04)}
+}
+
+/* leaf: grows from the stem once, then sways */
+.mark-leaf{transform-origin:52% 63%;
+  animation:grow 1.5s cubic-bezier(.22,1,.36,1) .3s both}
+.mark-leaf img{transform-origin:52% 63%;animation:sway 7s ease-in-out 1.8s infinite}
+@keyframes grow{
+  0%{transform:scale(.28) rotate(-14deg);opacity:0}
+  55%{opacity:1}
+  100%{transform:scale(1) rotate(0deg);opacity:1}
+}
+@keyframes sway{
+  0%,100%{transform:rotate(0deg) scale(1)}
+  35%{transform:rotate(1.2deg) scale(1.014)}
+  70%{transform:rotate(-.85deg) scale(.996)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .mark-fire,.mark-fire img,.mark-leaf,.mark-leaf img{animation:none}
+}
 @media(max-width:900px){.hero-mark{width:180px;margin-bottom:28px}}
 .btn{display:inline-block;font-family:var(--sans);font-weight:700;font-size:14px;letter-spacing:.06em;
   text-transform:uppercase;text-decoration:none;padding:15px 28px;border:2px solid transparent;transition:.2s}
