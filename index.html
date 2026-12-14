@@ -54,11 +54,22 @@
         <span class="mark-leaf"><img src="logo-leaf.png" alt=""></span>
         <svg class="mark-extra" viewBox="0 0 583 554" aria-hidden="true" focusable="false">
           <defs>
-            <radialGradient id="sakura" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="21">
-              <stop offset="0" stop-color="#F0A0BB"/>
-              <stop offset=".55" stop-color="#F9CBD9"/>
-              <stop offset="1" stop-color="#FDEAF0"/>
+            <radialGradient id="sakura" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="19">
+              <stop offset="0" stop-color="#DD6391"/>
+              <stop offset=".4" stop-color="#EB8FB0"/>
+              <stop offset=".7" stop-color="#F4B6CC"/>
+              <stop offset="1" stop-color="#FBDCE8"/>
             </radialGradient>
+            <g id="sak">
+              <g fill="url(#sakura)">
+                <path d="M0 0C-7-5-8-14-4-19C-2.5-17-1-15.5 0-15C1-15.5 2.5-17 4-19C8-14 7-5 0 0Z"/>
+                <path d="M0 0C-7-5-8-14-4-19C-2.5-17-1-15.5 0-15C1-15.5 2.5-17 4-19C8-14 7-5 0 0Z" transform="rotate(72)"/>
+                <path d="M0 0C-7-5-8-14-4-19C-2.5-17-1-15.5 0-15C1-15.5 2.5-17 4-19C8-14 7-5 0 0Z" transform="rotate(144)"/>
+                <path d="M0 0C-7-5-8-14-4-19C-2.5-17-1-15.5 0-15C1-15.5 2.5-17 4-19C8-14 7-5 0 0Z" transform="rotate(216)"/>
+                <path d="M0 0C-7-5-8-14-4-19C-2.5-17-1-15.5 0-15C1-15.5 2.5-17 4-19C8-14 7-5 0 0Z" transform="rotate(288)"/>
+              </g>
+              <circle r="2.6" fill="#E8B84E"/>
+            </g>
           </defs>
           <g class="mark-sway">
             <g transform="translate(300 349)">
@@ -67,16 +78,24 @@
                 <circle class="drop-gleam" cx="-3.2" cy="16" r="3"/>
               </g>
             </g>
-            <g transform="translate(402 178)">
-              <g class="blossom">
-                <g fill="url(#sakura)">
-                  <path d="M0 0C-7-5-8-14-4-19C-2.5-17-1-15.5 0-15C1-15.5 2.5-17 4-19C8-14 7-5 0 0Z"/>
-                  <path d="M0 0C-7-5-8-14-4-19C-2.5-17-1-15.5 0-15C1-15.5 2.5-17 4-19C8-14 7-5 0 0Z" transform="rotate(72)"/>
-                  <path d="M0 0C-7-5-8-14-4-19C-2.5-17-1-15.5 0-15C1-15.5 2.5-17 4-19C8-14 7-5 0 0Z" transform="rotate(144)"/>
-                  <path d="M0 0C-7-5-8-14-4-19C-2.5-17-1-15.5 0-15C1-15.5 2.5-17 4-19C8-14 7-5 0 0Z" transform="rotate(216)"/>
-                  <path d="M0 0C-7-5-8-14-4-19C-2.5-17-1-15.5 0-15C1-15.5 2.5-17 4-19C8-14 7-5 0 0Z" transform="rotate(288)"/>
-                </g>
-                <circle class="pollen" r="3.3"/>
+            <g transform="translate(355 92)">
+              <g class="blossom" style="animation-delay:1.4s">
+                <use href="#sak" transform="rotate(-18) scale(0.95)"/>
+              </g>
+            </g>
+            <g transform="translate(410 152)">
+              <g class="blossom" style="animation-delay:1.9s">
+                <use href="#sak" transform="rotate(12) scale(1.13)"/>
+              </g>
+            </g>
+            <g transform="translate(397 218)">
+              <g class="blossom" style="animation-delay:2.4s">
+                <use href="#sak" transform="rotate(-6) scale(1.03)"/>
+              </g>
+            </g>
+            <g transform="translate(382 272)">
+              <g class="blossom" style="animation-delay:2.9s">
+                <use href="#sak" transform="rotate(26) scale(0.87)"/>
               </g>
             </g>
           </g>

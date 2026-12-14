@@ -120,7 +120,6 @@ header{padding:78px 0 84px}
 /* the blossom opens on the leaf once the drop has gone */
 .blossom{transform-box:fill-box;transform-origin:center;opacity:0;
   animation:bloom 12s ease-in-out 1.4s infinite}
-.pollen{fill:#F0C06A}
 @keyframes bloom{
   0%,56%{opacity:0;transform:scale(.05) rotate(-45deg)}
   64%{opacity:1;transform:scale(1.14) rotate(8deg)}
